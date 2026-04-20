@@ -13,28 +13,37 @@ public class TestEncapsulation {
 		e2.setAge(33);
 		e2.setSalary(6500);
 		
+		// Display details of both employees
 		e1.displayEmployee();
 		e2.displayEmployee();
 		
+		// Try setting invalid values
 		//e2.setName("");
 		//e2.setAge(10);
 		//e2.setSalary(-15);
 		
+		// Give both employees a 10% raise
 		e1.giveRaise(10);
 		e2.giveRaise(10);
 		
+		// Employee details after raise
 		e1.displayEmployee();
 		e2.displayEmployee();
 		
+		// Clone the first employee
 		Employee clonedEmployee = (Employee) e1.clone();
 		
+		// Modify the original employee to show clones are separate objects
 		e1.setName("Etimbuk");
 		e1.setAge(32);
 		e1.setSalary(6500);
 		
 		e1.giveRaise(10);
 		
+		// Original employee details after modification
 		e1.displayEmployee();
+		
+		// Cloned Employee details after original was modified
 		clonedEmployee.displayEmployee();
 		
 		System.out.println(compareSalary(e1, e2));
@@ -52,7 +61,9 @@ public class TestEncapsulation {
 
 	}
 	
-	// public static method to compare two salaries
+	// public static method to compare the salaries of two employees
+	// and returns the name of the employee with the higher salary
+	// If SALARIES ARE EQUAL, RETURN "EQUAL SALARIES"
 		public static String compareSalary(Employee emp, Employee emp1) {
 			String output = "";
 			if(emp.getSalary() > emp1.getSalary()) {
