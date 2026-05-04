@@ -1,6 +1,6 @@
 package module2;
 
-// concrete class StringedInstrument that extends Instrument
+// concrete class that extends Instrument
 public class StringedInstrument extends Instrument {
 	
 	// additional field for this specific type
